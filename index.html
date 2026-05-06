@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certified Narrative Architect™ — Build Credit. Scale It. Own It.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:   #1A1A2E;
+  --blue:   #0F3460;
+  --purple: #533483;
+  --red:    #E94560;
+  --gold:   #F5A623;
+  --light:  #F0F4F8;
+  --white:  #FFFFFF;
+  --muted:  #6B7280;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden;}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  background:linear-gradient(160deg,var(--navy) 0%,var(--blue) 50%,var(--purple) 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:80px 24px 60px;text-align:center;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 70% 20%,rgba(245,166,35,0.08) 0%,transparent 60%);
+  pointer-events:none;
+}
+.badge{
+  display:inline-block;
+  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--gold);border:1px solid rgba(245,166,35,0.4);
+  padding:6px 18px;border-radius:20px;margin-bottom:28px;
+  animation:fadeUp 0.5s ease both;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(36px,6vw,68px);line-height:1.1;
+  max-width:800px;margin-bottom:20px;
+  animation:fadeUp 0.6s ease 0.1s both;
+}
+.hero h1 em{color:var(--gold);font-style:italic;}
+.hero-sub{
+  font-size:clamp(16px,2.5vw,20px);color:rgba(255,255,255,0.75);
+  max-width:600px;line-height:1.6;margin-bottom:48px;
+  animation:fadeUp 0.6s ease 0.2s both;
+}
+
+/* PRICING CARDS */
+.pricing-row{
+  display:flex;gap:20px;flex-wrap:wrap;justify-content:center;
+  margin-bottom:40px;animation:fadeUp 0.7s ease 0.3s both;
+}
+.price-card{
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);
+  border-radius:20px;padding:32px 28px;width:280px;text-align:center;
+  position:relative;transition:transform 0.2s;
+}
+.price-card:hover{transform:translateY(-4px);}
+.price-card.featured{
+  border-color:rgba(245,166,35,0.5);
+  background:rgba(245,166,35,0.07);
+}
+.price-card.featured::before{
+  content:'BETA PRICE';
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  background:var(--gold);color:var(--navy);
+  font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:1px;
+  padding:4px 14px;border-radius:20px;
+}
+.spots-left{
+  font-family:'Space Mono',monospace;font-size:11px;
+  color:var(--red);letter-spacing:1px;margin-bottom:10px;
+}
+.price-card h3{font-family:'Playfair Display',serif;font-size:18px;margin-bottom:8px;}
+.price-amount{
+  font-family:'Playfair Display',serif;font-size:48px;font-weight:700;
+  color:var(--gold);line-height:1;margin-bottom:4px;
+}
+.price-amount span{font-size:20px;vertical-align:super;}
+.price-note{font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:16px;}
+.price-desc{font-size:13px;color:rgba(255,255,255,0.7);line-height:1.6;}
+
+/* SPOTS BAR */
+.spots-bar-wrap{
+  width:100%;max-width:340px;margin:0 auto 12px;
+  animation:fadeUp 0.7s ease 0.35s both;
+}
+.spots-bar-label{
+  display:flex;justify-content:space-between;
+  font-family:'Space Mono',monospace;font-size:11px;
+  color:rgba(255,255,255,0.5);margin-bottom:6px;
+}
+.spots-bar-track{
+  height:6px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden;
+}
+.spots-bar-fill{
+  height:100%;width:50%;background:linear-gradient(90deg,var(--red),var(--gold));
+  border-radius:4px;animation:fillBar 1s ease 0.8s both;
+}
+@keyframes fillBar{from{width:0}to{width:50%}}
+
+.cta-btn{
+  display:inline-block;padding:18px 44px;
+  background:var(--red);color:var(--white);
+  font-family:'DM Sans',sans-serif;font-weight:600;font-size:16px;
+  border:none;border-radius:12px;cursor:pointer;text-decoration:none;
+  transition:opacity 0.2s,transform 0.15s;
+  animation:fadeUp 0.7s ease 0.4s both;
+  box-shadow:0 8px 32px rgba(233,69,96,0.35);
+}
+.cta-btn:hover{opacity:0.92;transform:scale(1.03);}
+.cta-small{
+  display:block;margin-top:14px;font-size:12px;
+  color:rgba(255,255,255,0.4);font-family:'Space Mono',monospace;
+  animation:fadeUp 0.7s ease 0.45s both;
+}
+
+/* WHAT YOU LEARN */
+.section{padding:80px 24px;}
+.section-inner{max-width:900px;margin:0 auto;}
+.section-tag{
+  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--gold);margin-bottom:12px;
+}
+.section h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(28px,4vw,44px);margin-bottom:40px;line-height:1.2;
+}
+.learn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;}
+.learn-card{
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);
+  border-radius:16px;padding:28px;
+}
+.learn-icon{font-size:28px;margin-bottom:14px;}
+.learn-card h4{font-family:'Playfair Display',serif;font-size:18px;margin-bottom:8px;}
+.learn-card p{font-size:14px;color:rgba(255,255,255,0.65);line-height:1.7;}
+
+/* WHO IT'S FOR */
+.who-section{background:rgba(255,255,255,0.03);padding:80px 24px;}
+.who-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:32px;}
+.who-list li{
+  display:flex;align-items:flex-start;gap:12px;
+  font-size:15px;color:rgba(255,255,255,0.8);line-height:1.5;
+}
+.who-list li::before{content:'✓';color:var(--gold);font-weight:700;flex-shrink:0;margin-top:2px;}
+
+/* BETA CONTRACT */
+.contract-section{padding:80px 24px;background:linear-gradient(135deg,rgba(83,52,131,0.2),rgba(15,52,96,0.2));}
+.contract-box{
+  max-width:720px;margin:0 auto;
+  background:rgba(245,166,35,0.06);border:1px solid rgba(245,166,35,0.25);
+  border-radius:20px;padding:44px;text-align:center;
+}
+.contract-box h2{font-family:'Playfair Display',serif;font-size:clamp(24px,3vw,36px);margin-bottom:16px;}
+.contract-box p{font-size:15px;color:rgba(255,255,255,0.7);line-height:1.7;margin-bottom:24px;}
+.contract-items{
+  display:flex;flex-direction:column;gap:12px;
+  text-align:left;margin-bottom:32px;
+}
+.contract-item{
+  display:flex;align-items:flex-start;gap:14px;
+  background:rgba(255,255,255,0.04);border-radius:10px;padding:14px 18px;
+  font-size:14px;color:rgba(255,255,255,0.8);line-height:1.6;
+}
+.contract-item .num{
+  font-family:'Space Mono',monospace;font-size:13px;font-weight:700;
+  color:var(--gold);flex-shrink:0;
+}
+
+/* DELIVERY */
+.delivery-section{padding:80px 24px;}
+.delivery-row{
+  display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin-top:32px;
+}
+.delivery-card{
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);
+  border-radius:16px;padding:28px 32px;text-align:center;min-width:200px;
+}
+.delivery-card .icon{font-size:32px;margin-bottom:12px;}
+.delivery-card h4{font-family:'Playfair Display',serif;font-size:17px;margin-bottom:6px;}
+.delivery-card p{font-size:13px;color:rgba(255,255,255,0.55);}
+
+/* HOST BIO */
+.bio-section{padding:80px 24px;background:rgba(255,255,255,0.02);}
+.bio-inner{max-width:700px;margin:0 auto;text-align:center;}
+.bio-inner h3{font-family:'Playfair Display',serif;font-size:clamp(22px,3vw,32px);margin-bottom:8px;}
+.bio-certs{
+  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;
+  color:var(--gold);margin-bottom:20px;
+}
+.bio-inner p{font-size:15px;color:rgba(255,255,255,0.7);line-height:1.8;}
+
+/* FINAL CTA */
+.final-cta{
+  padding:100px 24px;text-align:center;
+  background:linear-gradient(160deg,var(--blue),var(--purple));
+}
+.final-cta h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(28px,5vw,52px);margin-bottom:16px;line-height:1.2;
+}
+.final-cta h2 em{color:var(--gold);font-style:italic;}
+.final-cta p{font-size:16px;color:rgba(255,255,255,0.7);margin-bottom:40px;}
+.price-reminder{
+  font-family:'Space Mono',monospace;font-size:13px;
+  color:var(--gold);margin-bottom:32px;letter-spacing:1px;
+}
+
+/* FOOTER */
+footer{
+  background:var(--navy);border-top:1px solid rgba(255,255,255,0.06);
+  padding:28px 24px;text-align:center;
+  font-size:12px;color:rgba(255,255,255,0.3);font-family:'Space Mono',monospace;
+}
+footer a{color:var(--gold);text-decoration:none;}
+
+/* FORM MODAL */
+.modal-overlay{
+  display:none;position:fixed;inset:0;z-index:100;
+  background:rgba(0,0,0,0.8);backdrop-filter:blur(4px);
+  align-items:center;justify-content:center;padding:24px;
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:var(--blue);border:1px solid rgba(245,166,35,0.3);
+  border-radius:20px;padding:40px;max-width:500px;width:100%;
+  position:relative;animation:modalIn 0.3s ease;
+}
+@keyframes modalIn{from{opacity:0;transform:scale(0.95)}to{opacity:1;transform:scale(1)}}
+.modal-close{
+  position:absolute;top:16px;right:20px;
+  background:none;border:none;color:rgba(255,255,255,0.4);
+  font-size:22px;cursor:pointer;
+}
+.modal h3{font-family:'Playfair Display',serif;font-size:24px;margin-bottom:6px;}
+.modal-tier{font-family:'Space Mono',monospace;font-size:11px;color:var(--gold);margin-bottom:24px;letter-spacing:1px;}
+.form-group{margin-bottom:18px;}
+.form-group label{display:block;font-size:13px;color:rgba(255,255,255,0.6);margin-bottom:6px;}
+.form-group input,.form-group select{
+  width:100%;padding:12px 16px;
+  background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);
+  border-radius:10px;color:var(--white);font-family:'DM Sans',sans-serif;font-size:15px;
+  outline:none;transition:border-color 0.2s;
+}
+.form-group input:focus,.form-group select:focus{border-color:rgba(245,166,35,0.5);}
+.form-group select option{background:var(--blue);}
+.form-submit{
+  width:100%;padding:16px;background:var(--red);
+  color:var(--white);font-family:'DM Sans',sans-serif;font-weight:600;font-size:15px;
+  border:none;border-radius:10px;cursor:pointer;
+  transition:opacity 0.2s;margin-top:8px;
+}
+.form-submit:hover{opacity:0.9;}
+.form-fine{font-size:11px;color:rgba(255,255,255,0.35);text-align:center;margin-top:12px;font-family:'Space Mono',monospace;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){
+  .pricing-row{flex-direction:column;align-items:center;}
+  .contract-box{padding:28px 20px;}
+  .modal{padding:28px 20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge">Now Enrolling — Limited to 20 Students</div>
+  <h1>Certified Narrative<br><em>Architect™</em></h1>
+  <p class="hero-sub">8 modules. Personal credit. Business credit. Grants. Government contracts. Behavior architecture. Certification. One program that changes your entire financial narrative.</p>
+
+  <div class="pricing-row">
+    <div class="price-card featured">
+      <div class="spots-left">⚡ 10 BETA SPOTS ONLY</div>
+      <h3>Beta Founding Member</h3>
+      <div class="price-amount"><span>$</span>250</div>
+      <div class="price-note">First 10 students only · Feedback contract required</div>
+      <div class="price-desc">You get full access. You give structured feedback. Together we build something that actually works.</div>
+    </div>
+    <div class="price-card">
+      <div class="spots-left">SPOTS 11–20</div>
+      <h3>General Enrollment</h3>
+      <div class="price-amount"><span>$</span>697</div>
+      <div class="price-note">Full price · No contract required</div>
+      <div class="price-desc">Full access to every module, live sessions, and the Skool community.</div>
+    </div>
+  </div>
+
+  <div class="spots-bar-wrap">
+    <div class="spots-bar-label"><span>Beta spots filled</span><span id="spots-count">5 of 10 taken</span></div>
+    <div class="spots-bar-track"><div class="spots-bar-fill"></div></div>
+  </div>
+
+  <button class="cta-btn" onclick="openModal()">Claim Your Spot Now</button>
+  <span class="cta-small">Delivered inside <a href="https://www.skool.com/legacy-lounge-lab/classroom/e03debc8" style="color:var(--gold);text-decoration:none;">AI Legacy Lounge on Skool</a> · No refunds on digital products</span>
+</section>
+
+<!-- WHAT YOU LEARN -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-tag">8 Modules + GPT Tools + Certification</div>
+    <h2>This isn't a credit class.<br>It's a narrative architecture program.</h2>
+    <p style="font-size:15px;color:rgba(255,255,255,0.65);line-height:1.8;max-width:700px;margin-bottom:44px;">Every module is built around one truth: the story you tell about your finances determines what you can access. We rebuild the narrative — then we build the credit, the contracts, and the capital.</p>
+    <div class="learn-grid">
+      <div class="learn-card">
+        <div class="learn-icon">📖</div>
+        <h4>Module 1: Narrative Foundation</h4>
+        <p>Understand the story your financial profile is currently telling — and how to rewrite it from the ground up before touching a single account.</p>
+      </div>
+      <div class="learn-card">
+        <div class="learn-icon">💳</div>
+        <h4>Module 2: Personal Credit Through Narrative</h4>
+        <p>Build and strengthen your personal credit using a narrative-first approach — score movement, dispute strategy, and profile positioning.</p>
+      </div>
+      <div class="learn-card">
+        <div class="learn-icon">🏢</div>
+        <h4>Module 3: Business Credit Through Identity</h4>
+        <p>Set up your business credit identity the right way — EIN, D&B, net-30 accounts, and a fundable business profile built to get approved.</p>
+      </div>
+      <div class="learn-card">
+        <div class="learn-icon">🧠</div>
+        <h4>Module 4: Narrative Reframe Behavior Architecture</h4>
+        <p>Rewire the money behaviors and belief patterns that keep people stuck — so the financial systems you build actually stick long-term.</p>
+      </div>
+      <div class="learn-card">
+        <div class="learn-icon">📝</div>
+        <h4>Module 5: Grant Writing Through Narrative</h4>
+        <p>Learn how to write grant applications that stand out — using narrative structure to position your business as the obvious choice for funding.</p>
+      </div>
+      <div class="learn-card">
+        <div class="learn-icon">🏛️</div>
+        <h4>Module 6: Government Contracts Through Narrative</h4>
+        <p>Enter the government contracting space with a clear narrative strategy — how to register, position, and win contracts as a small business.</p>
+      </div>
+      <div class="learn-card">
+        <div class="learn-icon">📈</div>
+        <h4>Module 7: Maintenance & Scaling</h4>
+        <p>Manage what you've built across multiple credit lines and funding sources — and scale your access to capital as your business grows.</p>
+      </div>
+      <div class="learn-card">
+        <div class="learn-icon">🎓</div>
+        <h4>Module 8: Certification, Compliance & Launch</h4>
+        <p>Complete your Certified Narrative Architect™ certification, ensure compliance, and launch your financial identity with confidence.</p>
+      </div>
+    </div>
+    <!-- Bonus row -->
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:20px;">
+      <div style="flex:1;min-width:220px;background:rgba(245,166,35,0.07);border:1px solid rgba(245,166,35,0.25);border-radius:14px;padding:22px;display:flex;gap:14px;align-items:flex-start;">
+        <div style="font-size:24px;flex-shrink:0;">🤖</div>
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-size:16px;margin-bottom:6px;">GPT Tools Suite</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.6);line-height:1.6;">Custom AI tools built specifically for CNA students — accelerate your credit-building and grant-writing work.</div>
+        </div>
+      </div>
+      <div style="flex:1;min-width:220px;background:rgba(245,166,35,0.07);border:1px solid rgba(245,166,35,0.25);border-radius:14px;padding:22px;display:flex;gap:14px;align-items:flex-start;">
+        <div style="font-size:24px;flex-shrink:0;">📋</div>
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-size:16px;margin-bottom:6px;">Full Syllabus Access</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.6);line-height:1.6;">Complete course roadmap inside the AI Legacy Lounge Skool community — start from day one with a clear path.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IT'S FOR -->
+<section class="who-section">
+  <div class="section-inner">
+    <div class="section-tag">Who This Is For</div>
+    <h2>This is for you if…</h2>
+    <ul class="who-list">
+      <li>You've been denied for funding, loans, or credit and don't know why</li>
+      <li>You want to build business credit separately from your personal credit</li>
+      <li>You want to write grants and actually win them</li>
+      <li>You're trying to get into government contracting as a small business</li>
+      <li>Your money mindset and behaviors are working against you</li>
+      <li>You want a certification you can stand behind — not just information</li>
+      <li>You're done with generic advice and ready for a system that covers all of it</li>
+    </ul>
+  </div>
+</section>
+
+<!-- BETA CONTRACT -->
+<section class="contract-section">
+  <div class="contract-box">
+    <h2>The Beta Founding Member Agreement</h2>
+    <p>The first 10 students get access at $250 — less than half the full price. In exchange, you agree to give structured feedback that helps make this course better for everyone who comes after you. Here's exactly what that looks like:</p>
+    <div class="contract-items">
+      <div class="contract-item">
+        <span class="num">01</span>
+        <span>Complete a <strong>module survey</strong> after each section — what landed, what needs work, what was missing. Takes 5–10 minutes per module.</span>
+      </div>
+      <div class="contract-item">
+        <span class="num">02</span>
+        <span>Submit a written or video <strong>testimonial</strong> at course completion. Honest, specific, in your own words. Used with your permission only.</span>
+      </div>
+      <div class="contract-item">
+        <span class="num">03</span>
+        <span>Sign a simple <strong>digital agreement</strong> confirming your commitment to the feedback process. This protects both of us.</span>
+      </div>
+    </div>
+    <button class="cta-btn" onclick="openModal('beta')">Claim a Beta Spot — $250</button>
+  </div>
+</section>
+
+<!-- DELIVERY -->
+<section class="delivery-section">
+  <div class="section-inner" style="text-align:center">
+    <div class="section-tag">How It's Delivered</div>
+    <h2>Live + On-Demand. Nothing Pre-Recorded and Left to Collect Dust.</h2>
+    <div class="delivery-row">
+      <div class="delivery-card">
+        <div class="icon">🎓</div>
+        <h4>Skool Community</h4>
+        <p>All course materials, modules, and resources live in your Skool dashboard — access anytime.</p>
+      </div>
+      <div class="delivery-card">
+        <div class="icon">📹</div>
+        <h4>Live Zoom Sessions</h4>
+        <p>Weekly live calls with Coach Neik™ — ask questions, get feedback, stay accountable.</p>
+      </div>
+      <div class="delivery-card">
+        <div class="icon">👥</div>
+        <h4>Private Community</h4>
+        <p>Connect with your cohort inside the AI Legacy Lounge — 20 students max for this round.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOST BIO -->
+<section class="bio-section">
+  <div class="bio-inner">
+    <div class="section-tag">Your Instructor</div>
+    <h3>Coach Neik™</h3>
+    <div class="bio-certs">CPDP · Certified AI Consultant · Certified AI Coach · Founder, AI Legacy Lab™</div>
+    <p>Serial entrepreneur with deep roots in credit repair, business credit building, and government contracts. Coach Neik has helped entrepreneurs understand the credit system, build fundable businesses, and stop letting denied applications be the end of the story. The CNA™ program is built from real experience — not theory.</p>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <h2>Your financial narrative<br>changes <em>here.</em></h2>
+  <p>8 modules. Grants. Government contracts. Business credit. Personal credit. Behavior architecture. Certification. 20 students max.</p>
+  <div class="price-reminder">BETA: $250 (first 10 · feedback contract) · FULL PRICE: $697 (spots 11–20)</div>
+  <button class="cta-btn" onclick="openModal()">Claim Your Spot Now</button>
+  <div style="margin-top:20px;font-size:13px;color:rgba(255,255,255,0.4);font-family:'Space Mono',monospace;">
+    Course lives at <a href="https://www.skool.com/legacy-lounge-lab/classroom/e03debc8" style="color:var(--gold);text-decoration:none;">skool.com/legacy-lounge-lab</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>AI Legacy Lab™ · <a href="https://beacons.ai/mzcookie">beacons.ai/mzcookie</a> · <a href="https://www.skool.com/legacy-lounge-lab/about">Join the Skool Community</a></p>
+  <p style="margin-top:8px">No refunds on digital products. All sales final. © 2026 AI Legacy Lab™</p>
+</footer>
+
+<!-- SIGN-UP MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3>Claim Your Spot</h3>
+    <div class="modal-tier" id="modal-tier">SELECTING TIER...</div>
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" placeholder="Your full name" id="f-name">
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" placeholder="your@email.com" id="f-email">
+    </div>
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="tel" placeholder="(555) 000-0000" id="f-phone">
+    </div>
+    <div class="form-group">
+      <label>Which tier are you joining?</label>
+      <select id="f-tier">
+        <option value="beta">Beta Founding Member — $250 (feedback contract required)</option>
+        <option value="full">General Enrollment — $697</option>
+      </select>
+    </div>
+    <button class="form-submit" onclick="submitForm()">Reserve My Spot</button>
+    <p class="form-fine">By submitting you agree to be contacted by Coach Neik™ regarding enrollment. No refunds on digital products.</p>
+  </div>
+</div>
+
+<script>
+function openModal(tier) {
+  document.getElementById('modal').classList.add('open');
+  if(tier === 'beta') {
+    document.getElementById('f-tier').value = 'beta';
+    document.getElementById('modal-tier').textContent = 'BETA FOUNDING MEMBER — $250';
+  } else {
+    document.getElementById('modal-tier').textContent = 'SELECT YOUR TIER BELOW';
+  }
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+function closeModalOutside(e) { if(e.target.id === 'modal') closeModal(); }
+async function submitForm() {
+  const name = document.getElementById('f-name').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const tier = document.getElementById('f-tier').value;
+  if(!name || !email) { alert('Please fill in your name and email.'); return; }
+
+  const tierLabel = tier === 'beta' ? 'Beta Founding Member — $250 (feedback contract required)' : 'General Enrollment — $697';
+  const submitBtn = document.querySelector('.form-submit');
+  submitBtn.textContent = 'Sending...';
+  submitBtn.disabled = true;
+
+  const timestamp = new Date().toLocaleString('en-US', {
+    weekday:'long', year:'numeric', month:'long', day:'numeric',
+    hour:'numeric', minute:'2-digit', timeZoneName:'short'
+  });
+
+  const emailBody = `
+NEW CNA ENROLLMENT REQUEST
+Certified Narrative Architect™
+
+Submitted: ${timestamp}
+──────────────────────────────
+Name:   ${name}
+Email:  ${email}
+Phone:  ${phone || 'Not provided'}
+Tier:   ${tierLabel}
+──────────────────────────────
+${tier === 'beta' ? `BETA SPOT — Remember to send the feedback contract.
+Beta price: $250 | Requires: module surveys + written/video testimonial at completion.` : `FULL ENROLLMENT — No contract required.
+Full price: $697`}
+
+Next step: Reply to ${email} within 24 hours with enrollment details${tier === 'beta' ? ' and feedback contract' : ''}.
+
+Course location: skool.com/legacy-lounge-lab/classroom/e03debc8
+──────────────────────────────
+AI Legacy Lab™ | CNA Sign-Up Page
+  `.trim();
+
+  try {
+    await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 500,
+        mcp_servers: [{ type: 'url', url: 'https://gmailmcp.googleapis.com/mcp/v1', name: 'gmail-mcp' }],
+        messages: [{
+          role: 'user',
+          content: `Create a Gmail draft with these exact details and send it immediately as a draft:
+To: dsmultiservice1@gmail.com
+Subject: 🎓 New CNA Enrollment — ${name} | ${tier === 'beta' ? 'BETA $250' : 'FULL $697'} | ${new Date().toLocaleDateString()}
+Body:
+${emailBody}`
+        }]
+      })
+    });
+  } catch(e) {
+    console.log('Email notification failed silently:', e);
+  }
+
+  const modal = document.querySelector('.modal');
+  modal.innerHTML = `
+    <div style="text-align:center;padding:20px 0">
+      <div style="font-size:48px;margin-bottom:20px">🎉</div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:24px;margin-bottom:12px">You're on the list!</h3>
+      <p style="color:rgba(255,255,255,0.7);font-size:14px;line-height:1.7;margin-bottom:20px">
+        <strong>${name}</strong>, Coach Neik™ will reach out to <strong>${email}</strong> within 24 hours with your next steps${tier === 'beta' ? ', including your feedback contract' : ''}.
+      </p>
+      <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--gold);letter-spacing:1px;margin-bottom:6px">${tierLabel}</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.35);font-family:'Space Mono',monospace;">Course: skool.com/legacy-lounge-lab</div>
+      <button onclick="closeModal()" style="margin-top:24px;padding:12px 28px;background:var(--red);border:none;border-radius:10px;color:#fff;font-weight:600;cursor:pointer;font-size:14px">Close</button>
+    </div>`;
+}
+</script>
+</body>
+</html>
