@@ -62,11 +62,11 @@ const P = ['/', ...site.nav.map(n => n.path), '/privacy-terms', '/thank-you', '/
 
   jobs.push((async () => {
     const c = await b.newContext(), g = await c.newPage(); await g.clock.setFixedTime(new Date('2026-12-30T12:00:00-05:00')); await g.goto(base + '/marketplace'); const t = await g.innerText('body');
-    ok('only two products have a purchase button', await g.locator('.buy a[href*="ailegacylounge.store"]:visible').count() === 2); ok('Business in a Box is not offered', !/business in a box/i.test(t));
+    ok('only two products have a purchase button', await g.locator('.buy a[href*="shop.beacons.ai/mzcookie/"]:visible').count() === 2); ok('Business in a Box is not offered', !/business in a box/i.test(t));
     ok('held products have no link or price', !/\$(37|97|197)/.test(t));
     await g.goto(base + '/contact?topic=coaching'); ok('contact topic is chosen from the link', await g.inputValue('#topic') === 'coaching');
     await g.click('form button'); ok('empty form is not sent', g.url().includes('/contact')); await c.close();
-    const s = await b.newContext({ javaScriptEnabled: false }), q = await s.newPage(); await q.goto(base); ok('works without scripts without a stale promotion', await q.locator('.buy a[href*="ailegacylounge.store"]:visible').count() === 0 && await q.locator('#nav a:visible').count() === site.nav.length); await s.close();
+    const s = await b.newContext({ javaScriptEnabled: false }), q = await s.newPage(); await q.goto(base); ok('works without scripts without a stale promotion', await q.locator('.buy a[href*="shop.beacons.ai/mzcookie/"]:visible').count() === 0 && await q.locator('#nav a:visible').count() === site.nav.length); await s.close();
   })());
   (await Promise.allSettled(jobs)).forEach(j => j.reason && ok('check could not finish', false, j.reason.message)); await b.close();
   fs.writeFileSync(out, JSON.stringify({ address: base, when: new Date().toISOString(), passed: R.filter(r => r.pass).length, failed: R.filter(r => !r.pass).length, results: R }, null, 1));

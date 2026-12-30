@@ -28,3 +28,5 @@ CWDP is a separate link only. VIP Product Check and Move the Product are separat
 
 ## Hosting and rollback
 The existing Netlify site is the deployment target. Publish **dist/**, never project root. It includes _headers and _redirects for manual deployment, plus Netlify form registration markup. Confirm form receipt and notification, real checkout and delivery, browser/mobile behavior, and external destinations on an isolated candidate before DNS. Maintain the previous IONOS website and the original Netlify deploy for rollback. No domain, DNS, email, payment, or account modifications are implied by this build.
+
+**Dec 30 storefront TLS incident:** The two owner-approved promotions use direct Beacons-hosted product pages for the verified `mzcookie` account while the branded custom domain is unavailable. Both direct listings displayed $0 in a live browser. No purchase, delivery, DNS setting, or Beacons price was changed.
