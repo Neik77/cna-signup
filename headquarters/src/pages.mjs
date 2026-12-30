@@ -7,7 +7,7 @@ export function pages({ site, products, events, esc, ext, buy, joinBtn, now }) {
   const head = (h, t, extra = '') => `<section class="head"><div class="wrap"><h1 class="metal">${h}</h1><p class="lead">${t}</p>${extra}</div></section>`;
   const houses = `<section class="houses" aria-labelledby="houses"><div class="wrap"><h2 id="houses">Three more houses, one address</h2></div><div class="wrap trio">
 <a class="house cwdp" href="/cwdp"><h3>CWDP Certification</h3><p>Visit the separate CWDP community for certification information.</p><span>Enter CWDP</span></a>
-<a class="house press" href="/legacy-press"><h3>Legacy Press™</h3><p>People. Progress. Possibilities. A new edition every Sunday.</p><span>Open Legacy Press</span></a>
+<a class="house press" href="/legacy-press"><img src="/assets/legacy-press-shante.webp" width="880" height="1100" loading="lazy" alt="Shanté at the Legacy Press™ news desk, in the black, fuchsia and silver newsroom"><div class="press-card-copy"><h3>Legacy Press™</h3><p>People. Progress. Possibilities. A new edition every Sunday.</p><span>Open Legacy Press</span></div></a>
 <a class="house court" href="/messy-love-court"><img src="/assets/messy-love-court-logo.webp" width="1100" height="1099" loading="lazy" alt="Messy Love Court. Where your self-worth gets its verdict."><span>Enter the court</span></a></div></section>`;
   const joinBand = `<section class="joinband"><div class="wrap"><h2>Pull up a seat in the Lounge</h2><p>The community lives on Skool. Learn next to Coach Neik and other creators and entrepreneurs.</p>${ext(site.join.url, site.join.label, 'btn gold')}</div></section>`;
 
@@ -55,7 +55,7 @@ ${live.map((e, i) => `<section class="band${i % 2 ? ' alt' : ''}"><div class="wr
 ${head('CWDP Certification', 'Certified Wealth Development Professional. Visit the separate CWDP community for current certification information and enrollment.', `<div class="actions">${ext(L.cwdp, 'Visit CWDP', 'btn brand')}</div>`)}` },
 
     { path: '/legacy-press', title: 'Legacy Press™ | AI Legacy Lounge™', description: 'Legacy Press™ is the weekly publication of AI Legacy Lounge™. A new edition every Sunday.', body: `
-${head('Legacy Press™', 'People. Progress. Possibilities. The weekly publication of AI Legacy Lounge™, founded and published by Coach Neik.', `<div class="actions">${ext(L.legacyPress, 'Read the latest edition', 'btn gold')}</div>`)}
+<section class="press-hero"><div class="wrap press-hero-grid"><div class="press-intro"><h1 class="metal">Legacy Press™</h1><p class="lead">People. Progress. Possibilities. The weekly publication of AI Legacy Lounge™, founded and published by Coach Neik.</p><div class="actions">${ext(L.legacyPress, 'Read the latest edition', 'btn brand')}</div></div><img src="/assets/legacy-press-newsroom.webp" width="1200" height="675" alt="Shanté presents in the Legacy Press™ black, fuchsia and silver newsroom."></div></section>
 <section class="band"><div class="wrap split"><h2>A new edition every Sunday</h2><div><p class="lead">Legacy Press opens in a new tab at press.ailegacylounge.com.</p><p>You can read the latest edition there and choose to subscribe.</p></div></div></section>${joinBand}` },
 
     { path: '/messy-love-court', theme: 'court', title: 'Messy Love Court™ | Where Your Self-Worth Gets Its Verdict', description: 'Messy Love Court™ by Coach Neik. Where your self-worth gets its verdict.', body: `
