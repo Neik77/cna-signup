@@ -1,38 +1,30 @@
-# AI Legacy Lounge™ Headquarters
+# AI Legacy Lounge™ Headquarters — ALL-HQ-001
 
-The public website for https://ailegacylounge.com. It is plain HTML built from settings files. No packages are needed to build it.
+Coach Neik · https://ailegacylounge.com
 
-    npm run build     # writes the site into dist/
-    npm test          # checks prices, promotion dates and sale rules
+This is the existing replacement headquarters, not a new site. Static HTML and genuine brand assets. No hosting, store or domain changes occur when building.
 
-## Where to change things
+## Build and review
+- `npm test` — independent price and release-rule tests.
+- `npm run build` — creates **dist/** only. Requires Node 22 or later.
+- `python tools/qa-static.py` — static markup, links, assets, checkout rules (requires Python/lxml).
+- `python tools/qa-local.py` — optional isolated Chromium/Playwright browser rehearsal, requires installed Chromium and Python Playwright.
+- `node tools/qa.cjs <address> <axe.min.js> <results.json>` — browser checks with Playwright and optional axe (dependencies must already be installed).
 
-| To change | Edit |
+## Owner controls
+| Change | File |
 |---|---|
-| Products, prices, what is for sale | `config/products.json` |
-| Promotion price and end date | `config/promotions.json` |
-| Classes and workshops | `config/events.json` |
-| Menu, social accounts, Join button, outside links | `config/site.json` |
-| Page wording | `src/pages.mjs` |
-| Brand colors | top of `src/site.css`: `:root`, `.cwdp`, `.court` |
-| Logos and photos | `assets/` |
-| Hosting, security headers, old-address redirects | `netlify.toml` |
+| Public products, authorized regular prices, descriptions and checkout links | config/products.json |
+| Promotion dates and checkout confirmation | config/promotions.json |
+| Events | config/events.json |
+| Header social accounts and destinations | config/site.json |
+| Content and brand palette | src/pages.mjs and src/site.css |
 
-## Sale rules the build enforces
+Public catalog eligibility is intentionally strict. PROMO is reserved for the two free offers the owner authorized, whose listings were checked but actual customer delivery is still unverified. GREEN requires an approved price, compatible checkout address and verified delivery. All other products belong in the private inventory until their release gates are closed. Business in a Box is excluded until its separate release approval. A product with a checkout URL is not thereby ready.
 
-- Only a product marked `GREEN` with `priceAuthorized: true` can show a price or a button.
-- A `YELLOW` product shows its status and no price or link.
-- A `RED` product stops the build.
-- Promotions must carry a full date and time zone.
+The free offer ends at midnight January 8, 2027 Eastern. It stops presenting a free checkout on this site automatically (including in another timezone). The checkout is held after the cutoff until actual Beacons price **and** delivery verification are confirmed. This does not change the store price. Only mark cutoffConfirmedByOwner true after validating the store charges $27 AND mark each product GREEN/deliveryVerified true after testing its real customer workflow. Do not use a green flag as a substitute for testing.
 
-## Ending a promotion
+CWDP is a separate link only. VIP Product Check and Move the Product are separate class offers; Move It is not assumed to be the same product. Messy Love Court remains separate from the general marketplace. Do not advertise a paid or private tool until its actual purchase and entitlement flow passes.
 
-`endsAt` is the first moment the offer is over. After it passes, pages stop saying "Free" by themselves. If `cutoffConfirmedByOwner` is `false`, the page sends people to the store to see the price. Set it to `true` once the store itself charges the regular price, then publish.
-
-## Checking a published copy
-
-    node tools/qa.cjs <address> <path to axe.min.js> <results.json>
-
-## Rollback
-
-`rollback/ionos-headquarters-2026-12-30/` is a copy of the earlier headquarters as visitors received it. The earlier site is still in place at IONOS. On Netlify, open Deploys, choose an earlier deploy, and select Publish deploy.
+## Hosting and rollback
+The existing Netlify site is the deployment target. Publish **dist/**, never project root. It includes _headers and _redirects for manual deployment, plus Netlify form registration markup. Confirm form receipt and notification, real checkout and delivery, browser/mobile behavior, and external destinations on an isolated candidate before DNS. Maintain the previous IONOS website and the original Netlify deploy for rollback. No domain, DNS, email, payment, or account modifications are implied by this build.

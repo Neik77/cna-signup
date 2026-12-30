@@ -9,6 +9,7 @@ function prices() {
 prices();
 setInterval(prices, 30000);
 
+document.documentElement.classList.add('js');
 var btn = document.querySelector('.navbtn'), nav = document.getElementById('nav');
 btn.addEventListener('click', function () {
   var open = nav.classList.toggle('open');
@@ -24,3 +25,4 @@ document.addEventListener('keydown', function (e) {
 });
 var topic = document.getElementById('topic'), want = new URLSearchParams(location.search).get('topic');
 if (topic && want && [].some.call(topic.options, function (o) { return o.value === want; })) topic.value = want;
+

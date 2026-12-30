@@ -1,10 +1,39 @@
 [
-  { "name": "Wednesday Business Class", "when": "Wednesdays at 5 PM ET, January 13 to February 24, 2027", "ends": "2027-02-25",
+  {
+    "name": "Resolution Revolution",
+    "when": "Saturday, January 2, 2027 · 6–8 PM Eastern",
+    "ends": "2027-01-02T20:00:00-05:00",
+    "text": "Dream it. Prompt it. Build it. A planning workshop with Janay Trevillion and Coach Neik to turn your 2027 goals into a plan you can act on.",
+    "dates": [
+      "Jan 2"
+    ],
+    "status": "Ask about workshop access.",
+    "note": ""
+  },
+  {
+    "name": "Wednesday Business Class",
+    "when": "Wednesdays at 5 PM ET, January 13 to February 24, 2027",
+    "ends": "2027-02-25",
     "text": "One topic, one hour, work done in the room. Topics include DUNS and your bureaus, first and second wave tradelines, tracking and monitoring, revolving lines, audit and gap fix, and Tier 3 readiness.",
-    "dates": ["Jan 13", "Jan 20", "Jan 27", "Feb 3", "Feb 10", "Feb 17", "Feb 24"],
+    "dates": [
+      "Jan 13",
+      "Jan 20",
+      "Jan 27",
+      "Feb 3",
+      "Feb 10",
+      "Feb 17",
+      "Feb 24"
+    ],
     "status": "Enrollment details are being confirmed. Send a message to ask about a seat.",
-    "note": "Educational only. Not legal, tax or financial advice. No guaranteed outcomes." },
-  { "name": "Command Creator Lab™", "when": "Next date to be announced", "ends": null,
+    "note": "Educational only. Not legal, tax or financial advice. No guaranteed outcomes."
+  },
+  {
+    "name": "Command Creator Lab™",
+    "when": "Next date to be announced",
+    "ends": null,
     "text": "A two-hour, hands-on workshop for beginners. You build, test and save one reusable AI command for a task you do over and over.",
-    "dates": [], "status": "Join the community to hear when the next session opens.", "note": "" }
+    "dates": [],
+    "status": "Join the community to hear when the next session opens.",
+    "note": ""
+  }
 ]

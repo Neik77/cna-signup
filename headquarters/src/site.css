@@ -82,3 +82,11 @@ footer{border-top:1px solid var(--rule);background:#000;padding-block:3.2rem 2re
 .who .wrap,.split{grid-template-columns:1fr;gap:1.6rem}.trio,.tiers{grid-template-columns:1fr}.house{min-height:270px}.foot{grid-template-columns:1fr}.doors{padding-top:3rem}}
 @media(max-width:620px){.topbar .wrap{flex-direction:column;gap:.2rem;padding-block:.3rem .6rem}.topbar .btn{width:100%}.social{justify-content:center}.social li>a,.social summary{min-width:40px}.topbar .social li{position:static}.topbar .menu{left:1.25rem;right:1.25rem;top:52px;width:auto;max-width:none}.doors li a{grid-template-columns:1fr;gap:.4rem}.pathway ol{grid-template-columns:1fr}.actions .btn{width:100%}.logo img{width:98px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Brand separation and accessible offline navigation. */
+.court{--black:#17070f;--panel:#2a101d;--rule:#613447;--red:#721e41}
+.house.court,.courtroom{background:#17070f}
+.house.cwdp{border-color:#fff}
+@media(max-width:1120px){html:not(.js) header.site{position:relative}html:not(.js) header.site .wrap{flex-wrap:wrap}html:not(.js) .navbtn{display:none}html:not(.js) #nav{display:flex;position:static;flex-wrap:wrap;justify-content:flex-start;width:100%;max-height:none;overflow:visible;padding:.5rem 0}}
+@media(max-width:620px){footer .social li{position:static}footer .social{position:relative}footer .menu{left:0;right:0;width:auto;max-width:none;top:auto;bottom:100%}.social li>a,.social summary{min-width:40px}}

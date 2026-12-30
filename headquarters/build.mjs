@@ -23,12 +23,11 @@ function buy(p) {
   const promo = p.promotion && promotions[p.promotion];
   const regular = `<p class="price"><strong>${money(p.price)}</strong></p>${ext(p.url, `Get ${esc(p.name)}`, 'btn gold')}`;
   if (!promo) return `<div class="buy">${regular}</div>`;
-  const over = now >= Date.parse(promo.endsAt);
-  const after = promo.cutoffConfirmedByOwner ? regular
-    : `<p class="price"><span>Regular price</span> <strong>${money(p.price)}</strong></p><p class="fine">The free offer ran through ${promo.endsLabel}. The store page shows the price you will pay.</p>${ext(p.url, 'See the store page', 'btn line')}`;
-  return `<div class="buy" data-ends="${promo.endsAt}">
-<div data-when="before"${over ? ' hidden' : ''}><p class="price"><strong>${money(promo.price)}</strong> <s><span class="sr">Regular price </span>${money(p.price)}</s></p><p class="fine">Free through ${promo.endsLabel}. Regular price ${money(p.price)}.</p>${ext(p.url, `Get ${esc(p.name)} free`, 'btn gold')}</div>
-<div data-when="after"${over ? '' : ' hidden'}>${after}</div></div>`;
+  const after = p.deliveryVerified === true && promo.cutoffConfirmedByOwner === true && p.readiness === 'GREEN' ? regular
+    : `<p class="price"><span>Regular price</span> <strong>${money(p.price)}</strong></p><p class="fine">The free offer ended ${esc(promo.endsLabel)}. Checkout will reopen here after the regular price and access are confirmed.</p><a class="btn line" href="/contact?topic=tool">Ask about access</a>`;
+  return `<div class="buy" data-ends="${esc(promo.endsAt)}">
+<div data-when="before" hidden><p class="price"><strong>${money(promo.price)}</strong> <s><span class="sr">Regular price </span>${money(p.price)}</s></p><p class="fine">Free through ${esc(promo.endsLabel)}. Regular price ${money(p.price)}. Confirm access and price on the store page.</p>${ext(p.url, `View free offer`, 'btn gold')}</div>
+<div data-when="after" hidden>${after}</div><noscript><p class="fine">Regular price: ${money(p.price)}. Enable JavaScript to see the current offer, or <a href="/contact?topic=tool">ask about access</a>.</p></noscript></div>`;
 }
 
 const social = where => `<ul class="social" aria-label="Social media">${site.social.map((s, i) => s.accounts.length === 1
@@ -45,7 +44,7 @@ fs.copyFileSync(path.join(root, 'src/app.js'), path.join(out, js));
 const joinBtn = ext(site.join.url, site.join.label, 'btn red');
 function shell(p) {
   const url = site.domain + (p.path === '/' ? '/' : p.path);
-  const org = p.path === '/' ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'AI Legacy Lounge', url: site.domain, logo: site.domain + '/assets/share.jpg', slogan: site.tagline, founder: { '@type': 'Person', name: 'Coach Neik' }, sameAs: site.social.flatMap(s => s.accounts.map(a => a.url)) })}</script>` : '';
+  const org = p.path === '/' ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'AI Legacy Lounge', url: site.domain, logo: site.domain + '/assets/share.jpg', slogan: site.tagline, founder: { '@type': 'Person', name: 'Coach Neik' }, sameAs: [site.join.url] })}</script>` : '';
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(p.title)}</title><meta name="description" content="${esc(p.description)}">
@@ -72,4 +71,9 @@ for (const p of all) {
 const listed = all.filter(p => !p.noindex);
 fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${listed.map(p => `<url><loc>${site.domain}${p.path}</loc></url>`).join('')}</urlset>\n`);
 fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site.domain}/sitemap.xml\n`);
-console.log(`Built ${all.length} pages. For sale: ${products.filter(p => offer(p, promotions, now).state !== 'not-for-sale').map(p => p.name).join(', ')}`);
+const headers = fs.readFileSync(path.join(root,'netlify.toml'),'utf8').split('[[redirects]]')[0];
+const policy = [...headers.matchAll(/^    ([A-Za-z-]+) = "([^"]+)"$/gm)].filter(m => m[1] !== 'Cache-Control').map(m => '  '+m[1]+': '+m[2]).join('\n');
+fs.writeFileSync(path.join(out,'_headers'),'/*\n'+policy+'\n/assets/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n');
+fs.writeFileSync(path.join(out,'_redirects'),'/shop /marketplace 301\n/apps /marketplace 301\n/learn /events 301\n');
+console.log(`Built ${all.length} pages. Featured offers: ${products.map(p => p.name).join(', ')}`);
+
