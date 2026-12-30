@@ -1,0 +1,39 @@
+{
+  "domain": "https://ailegacylounge.com",
+  "name": "AI Legacy Lounge™",
+  "tagline": "The space to learn, earn, and leave a legacy.",
+  "join": { "label": "Join AI Legacy Lounge™", "url": "https://www.skool.com/legacy-lounge-lab/about" },
+  "links": {
+    "legacyPress": "https://press.ailegacylounge.com",
+    "cwdp": "https://www.skool.com/smackdown-showdown-8956/about",
+    "coachProfile": "https://www.skool.com/@schneik-carpenter-1095"
+  },
+  "nav": [
+    { "label": "About", "path": "/about" },
+    { "label": "Community", "path": "/community" },
+    { "label": "Marketplace", "path": "/marketplace" },
+    { "label": "Coaching", "path": "/coaching" },
+    { "label": "Events", "path": "/events" },
+    { "label": "CWDP", "path": "/cwdp" },
+    { "label": "Legacy Press™", "path": "/legacy-press" },
+    { "label": "Messy Love Court™", "path": "/messy-love-court" },
+    { "label": "Contact", "path": "/contact" }
+  ],
+  "social": [
+    { "platform": "Facebook", "icon": "facebook", "accounts": [
+      { "label": "Coach Neik (personal)", "url": "https://www.facebook.com/neiknotplayinanygamesin2011carpenter" },
+      { "label": "Ms. Cookie4Girls", "url": "https://www.facebook.com/Ms.Cookie4girls/" },
+      { "label": "Business profile", "url": "https://www.facebook.com/profile.php?id=61564492746284" } ] },
+    { "platform": "YouTube", "icon": "youtube", "accounts": [
+      { "label": "Coach Neik", "url": "https://www.youtube.com/@cmisneik" },
+      { "label": "DS Multi-Service Company LLC", "url": "https://www.youtube.com/@dsmultiservicecompanyLLC" } ] },
+    { "platform": "Instagram", "icon": "instagram", "accounts": [
+      { "label": "Coach Neik (personal)", "url": "https://www.instagram.com/pr3ttyhotandthick/" },
+      { "label": "Cookie's Innovation Impression", "url": "https://www.instagram.com/cookies_innovation_impression/" } ] },
+    { "platform": "TikTok", "icon": "tiktok", "accounts": [ { "label": "TikTok", "url": "https://www.tiktok.com/@neik748" } ] },
+    { "platform": "Snapchat", "icon": "snapchat", "accounts": [ { "label": "Snapchat", "url": "https://www.snapchat.com/add/s-neik69" } ] },
+    { "platform": "X", "icon": "x", "accounts": [ { "label": "X", "url": "https://x.com/ds_llc17300" } ] },
+    { "platform": "LinkedIn", "icon": "linkedin", "accounts": [ { "label": "LinkedIn", "url": "https://www.linkedin.com/in/schneik-carpenter-b1a305350/" } ] },
+    { "platform": "Skool", "icon": null, "accounts": [ { "label": "Skool", "url": "https://www.skool.com/legacy-lounge-lab/about" } ] }
+  ]
+}
